@@ -22,7 +22,7 @@ function initMobileNav() {
 const SITE_SEARCH_INDEX = [
   { title: 'Home — Welcome to Golden Events', meta: 'Page • Vision, Mission & Founder Message', url: 'index.html' },
   { title: 'Services — Balloon & Theme Décor', meta: 'Services • Arches, Marquee Letters, Cold Pyro', url: 'services.html#services-offered' },
-  { title: 'Services — Fresh Flower & Traditional Décor', meta: 'Services • Haldi, Stage Dais, 11-Plate Set (₹20,000)', url: 'services.html#packages' },
+  { title: 'Services — Fresh Flower & Traditional Décor', meta: 'Services • Haldi, Stage Dais, 11-Plate Set', url: 'services.html#packages' },
   { title: 'Services — Carved Wooden Cradle Rental', meta: 'Services • Traditional Swing & Props Available for Rent', url: 'services.html#packages' },
   { title: 'Services — Bridal Makeup & Makeup Artist', meta: 'Services • #bridalmakeup #makeupartist', url: 'services.html#services-offered' },
   { title: 'Services — Event Photography', meta: 'Services • Candid & Celebration Coverage', url: 'services.html#services-offered' },
