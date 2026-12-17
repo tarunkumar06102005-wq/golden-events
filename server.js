@@ -2,10 +2,15 @@ const express = require('express');
 const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const DATA_DIR = path.join(__dirname, 'data');
+// Vercel's deployment filesystem is read-only; only the OS temp dir is writable there.
+// Data in it is per-instance and ephemeral, so durable storage needs a database.
+const DATA_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'golden-events-data')
+  : path.join(__dirname, 'data');
 const PRODUCTS_FILE = path.join(DATA_DIR, 'products.json');
 const ORDERS_FILE = path.join(DATA_DIR, 'orders.json');
 
@@ -182,6 +187,10 @@ app.patch('/api/orders/:orderId', (req, res) => {
   res.json(order);
 });
 
-app.listen(PORT, () => {
-  console.log(`Golden Events store running at http://localhost:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Golden Events store running at http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;
